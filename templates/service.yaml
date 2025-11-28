@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: clickhouse
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: clickhouse
+  ports:
+    - name: native
+      port: {{ .Values.service.tcpPort }}
+      targetPort: {{ .Values.service.tcpPort }}
+    - name: http
+      port: {{ .Values.service.httpPort }}
+      targetPort: {{ .Values.service.httpPort }}

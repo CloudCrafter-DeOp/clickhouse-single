@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: clickhouse
+spec:
+  serviceName: clickhouse
+  # single инсталяция(1 pod)
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clickhouse
+  template:
+    metadata:
+      labels:
+        app: clickhouse
+    spec:
+      containers:
+        - name: clickhouse
+          # версия из values.yaml
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+
+          ports:
+            - name: native
+              containerPort: {{ .Values.service.tcpPort }}
+            - name: http
+              containerPort: {{ .Values.service.httpPort }}
+          volumeMounts:
+            # данные БД
+            - name: data
+              mountPath: /var/lib/clickhouse
+
+            # конфиг пользователей
+            - name: users-config
+              mountPath: /etc/clickhouse-server/users.d/custom-users.xml
+              subPath: users.xml
+
+      volumes:
+        # configmap -> users.xml
+        - name: users-config
+          configMap:
+            name: clickhouse-users
+
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: {{ .Values.persistence.size | quote }}
+        {{- if .Values.persistence.storageClassName }}
+        storageClassName: {{ .Values.persistence.storageClassName | quote }}
+        {{- end }}

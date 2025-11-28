@@ -1,0 +1,34 @@
+# образ clickHouse
+image:
+  repository: clickhouse/clickhouse-server
+  # Для изменения версии меняем её тут
+  tag: "24.3"
+  pullPolicy: IfNotPresent
+
+# Сервис ClickHouse
+service:
+  type: ClusterIP
+  tcpPort: 9000
+  httpPort: 8123
+
+# диски с данными
+persistence:
+  size: 10Gi
+  # storageClass - по умолчанию
+  storageClassName: ""
+
+# пользователи ClickHouse, здесь все с паролями(так не делать), для наглядного примера
+users:
+  - name: default
+    password: ""
+    profile: default
+    quota: default
+    networks:
+      - "0.0.0.0/0"
+
+  - name: app_user
+    password: "app_pass"
+    profile: default
+    quota: default
+    networks:
+      - "0.0.0.0/0"

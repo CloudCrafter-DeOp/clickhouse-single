@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: clickhouse-users
+data:
+  users.xml:  |
+    <yandex>
+      <users>
+      {{- range .Values.users }}
+        <{{ .name }}>
+          <password>{{ .password }}</password>
+          <profile>{{ .profile }}</profile>
+          <quota>{{ .quota }}</quota>
+          <networks>
+          {{- range .networks }}
+            <ip>{{ . }}</ip>
+          {{- end }}
+          </networks>
+        </{{ .name}}>
+      {{- end }}
+      </users>
+    </yandex>
