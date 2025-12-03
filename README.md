@@ -27,7 +27,7 @@ Helm-чарт для развёртывания **одиночной** (single) 
 
 Меняем `tag` на нужную версию (например, `"23.8"`), затем делаем:
 
-    helm upgrade ch-single ./ -n clickhouse-single
+    `helm upgrade ch-single ./ -n clickhouse-single`
 
 ### Пользователи и пароли
 
@@ -72,8 +72,8 @@ Helm-чарт для развёртывания **одиночной** (single) 
 
 4. Проверяем:
 
-    kubectl get pods -n clickhouse-single
-    kubectl get svc  -n clickhouse-single
+       kubectl get pods -n clickhouse-single
+       kubectl get svc  -n clickhouse-single
 
 ## Проверка работы
 
